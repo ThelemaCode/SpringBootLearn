@@ -21,7 +21,7 @@ public class ArticleController {
     // 返回值必须统一！直接返回实体，会导致返回的数据格式混乱！！
 
     @PostMapping
-    public Result<Article> createArticle(@Valid @RequestBody ArticleCreateRequest request) {
+    public Result<Article> createArticle(@Valid @RequestBody ArticleCreateRequest request) throws Exception {
         // 把 request 传给 Service
         return Result.success(articleService.createArticle(request));
     }

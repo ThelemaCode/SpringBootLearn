@@ -11,7 +11,9 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -22,7 +24,9 @@ import java.util.stream.Collectors;
 public class ArticleService {
 
     private final RedisTemplate<String, Object> redisTemplate;
-    private StringRedisTemplate stringRedisTemplate;
+    private final StringRedisTemplate stringRedisTemplate;
+    private final KafkaTemplate<String, String> kafkaTemplate;
+    private final ObjectMapper objectMapper;
 
     private final ArticleRepository articleRepository;
     private final BloomFilterService bloomFilterService;
@@ -33,23 +37,26 @@ public class ArticleService {
     private static final String RANKING_KEY = "article:hot_ranking";
 
     /**核心数据，这个操作的结果必须落盘，出错后果是重大生产事故，要赔钱的*/
-    public Article createArticle(ArticleCreateRequest request) {
-        Article article = new Article();
-        article.setTitle(request.getTitle());
-        article.setContent(request.getContent());
-        article.setLikes(0);
-        article.setComments(0);
-        article.setHotScore(0);
+    public Article createArticle(ArticleCreateRequest request) throws Exception {
+        String msgId = UUID.randomUUID().toString();
+        String jsonPayload = objectMapper.writeValueAsString(request);
 
+        // 发送消息，并加回调监听
+        kafkaTemplate.send("article_create_topic", msgId, jsonPayload)
+                .whenComplete((result, ex) -> {
+                    if (ex == null) {
+                        // 发送成功，说明消息已经进入 Kafka 的 Broker
+                        System.out.println("消息发送成功，分区：" + result.getRecordMetadata().partition());
+                    } else {
+                        // 发送失败，这里必须处理！
+                        System.err.println("消息发送失败，发生异常：" + ex.getMessage());
+                        // 生产中这里通常要写重试逻辑，或者记录到本地数据库补偿
+                    }
+                });
 
-        // 落盘
-        Article saved = articleRepository.save(article);
-
-        // 保存到数据库后，立刻加进布隆过滤器
-        bloomFilterService.add(saved.getId());
-
-        // 返回到前端
-        return saved;
+        // 注意：由于是异步回调，这里 return 时，消息可能还没发到 Kafka。
+        // 如果业务要求强一致，这里应该用 kafkaTemplate.send(...).get() 阻塞等待结果
+        return new Article();
     }
 
 
