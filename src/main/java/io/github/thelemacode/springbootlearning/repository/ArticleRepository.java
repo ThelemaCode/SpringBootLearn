@@ -1,7 +1,7 @@
-package io.github.thelemacode.springbootlearning.day2.repository;
+package io.github.thelemacode.springbootlearning.repository;
 
-import io.github.thelemacode.springbootlearning.day2.dto.ArticleListDTO;
-import io.github.thelemacode.springbootlearning.day2.model.Article;
+import io.github.thelemacode.springbootlearning.dto.ArticleListDTO;
+import io.github.thelemacode.springbootlearning.model.Article;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

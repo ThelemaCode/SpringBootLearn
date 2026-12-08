@@ -1,24 +1,18 @@
-package io.github.thelemacode.springbootlearning.day2.service;
+package io.github.thelemacode.springbootlearning.service;
 
 
-import io.github.thelemacode.springbootlearning.day2.common.Result;
-import io.github.thelemacode.springbootlearning.day2.dto.ArticleCreateRequest;
-import io.github.thelemacode.springbootlearning.day2.exception.ArticleNotFoundException;
-import io.github.thelemacode.springbootlearning.day2.model.Article;
-import io.github.thelemacode.springbootlearning.day2.repository.ArticleRepository;
+import io.github.thelemacode.springbootlearning.dto.ArticleCreateRequest;
+import io.github.thelemacode.springbootlearning.exception.ArticleNotFoundException;
+import io.github.thelemacode.springbootlearning.model.Article;
+import io.github.thelemacode.springbootlearning.repository.ArticleRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.redis.core.ReactiveRedisOperations;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
-import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;

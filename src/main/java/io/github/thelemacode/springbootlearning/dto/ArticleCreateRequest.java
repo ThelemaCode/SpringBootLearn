@@ -1,4 +1,4 @@
-package io.github.thelemacode.springbootlearning.day2.dto;
+package io.github.thelemacode.springbootlearning.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;

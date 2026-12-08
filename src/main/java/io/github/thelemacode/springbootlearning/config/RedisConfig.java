@@ -1,4 +1,4 @@
-package io.github.thelemacode.springbootlearning.day2.config;
+package io.github.thelemacode.springbootlearning.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

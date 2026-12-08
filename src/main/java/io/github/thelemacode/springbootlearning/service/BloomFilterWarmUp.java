@@ -1,6 +1,6 @@
-package io.github.thelemacode.springbootlearning.day2.service;
+package io.github.thelemacode.springbootlearning.service;
 
-import io.github.thelemacode.springbootlearning.day2.repository.ArticleRepository;
+import io.github.thelemacode.springbootlearning.repository.ArticleRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;

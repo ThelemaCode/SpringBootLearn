@@ -1,4 +1,4 @@
-package io.github.thelemacode.springbootlearning.day2.service;
+package io.github.thelemacode.springbootlearning.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.StringRedisTemplate;

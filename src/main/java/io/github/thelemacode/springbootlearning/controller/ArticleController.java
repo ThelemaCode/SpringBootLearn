@@ -1,9 +1,9 @@
-package io.github.thelemacode.springbootlearning.day2.controller;
+package io.github.thelemacode.springbootlearning.controller;
 
-import io.github.thelemacode.springbootlearning.day2.common.Result;
-import io.github.thelemacode.springbootlearning.day2.dto.ArticleCreateRequest;
-import io.github.thelemacode.springbootlearning.day2.model.Article;
-import io.github.thelemacode.springbootlearning.day2.service.ArticleService;
+import io.github.thelemacode.springbootlearning.Result;
+import io.github.thelemacode.springbootlearning.dto.ArticleCreateRequest;
+import io.github.thelemacode.springbootlearning.model.Article;
+import io.github.thelemacode.springbootlearning.service.ArticleService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

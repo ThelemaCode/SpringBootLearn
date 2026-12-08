@@ -1,4 +1,4 @@
-package io.github.thelemacode.springbootlearning.day2.model;
+package io.github.thelemacode.springbootlearning.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

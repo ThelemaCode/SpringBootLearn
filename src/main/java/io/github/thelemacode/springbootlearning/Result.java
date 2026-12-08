@@ -1,4 +1,4 @@
-package io.github.thelemacode.springbootlearning.day2.common;
+package io.github.thelemacode.springbootlearning;
 
 import lombok.Data;
 

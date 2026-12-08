@@ -1,6 +1,6 @@
-package io.github.thelemacode.springbootlearning.day2.exception;
+package io.github.thelemacode.springbootlearning.exception;
 
-import io.github.thelemacode.springbootlearning.day2.common.Result;
+import io.github.thelemacode.springbootlearning.Result;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
