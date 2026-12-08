@@ -1,3 +1,16 @@
 spring:
   application:
     name: springbootlearning
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/springboot_learn?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: mysql1913738856
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
