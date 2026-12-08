@@ -1,17 +1,15 @@
-package io.github.thelemacode.springbootlearning.day1.phase1.model;
+package io.github.thelemacode.springbootlearning.day2.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
-@NoArgsConstructor
 @AllArgsConstructor
-public class Article {
+@NoArgsConstructor
+public class ArticleListDTO {
     private Long id;
     private String title;
-    private String content;
     private Integer likes;
     private Integer views;
-    private Integer comments;
 }

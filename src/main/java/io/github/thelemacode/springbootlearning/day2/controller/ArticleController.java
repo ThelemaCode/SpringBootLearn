@@ -6,6 +6,7 @@ import io.github.thelemacode.springbootlearning.day2.model.Article;
 import io.github.thelemacode.springbootlearning.day2.service.ArticleService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,9 +31,21 @@ public class ArticleController {
         return Result.success(articleService.getArticleById(id));
     }
 
+    // 限制分页，
     @GetMapping
-    public Result<List<Article>> getAllArticles() {
-        return Result.success(articleService.getAllArticles());
+    public Result<Page<Article>> getAllArticles(
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        // 防御性编程 1：防止前端传负数或 0，强制从第 1 页开始
+        if (page <= 0) {
+            page = 1;
+        }
+        // 防御性编程 2：限制单页最大数量，防止恶意拉取
+        if (size > 50 || size <= 0) {
+            size = 50;
+        }
+        return Result.success(articleService.getAllArticles(page, size));
     }
 
     // 新增：点赞接口 (POST /api/articles/{id}/like)
