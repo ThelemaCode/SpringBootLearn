@@ -73,7 +73,7 @@ public class ArticleService {
         String key = ARTICLE_CACHE_KEY + id;
 
         Article a = (Article) redisTemplate.opsForValue().get(key);
-        if (a == null) {
+        if (a != null) {
             // 缓存命中
             return  a;
         }
