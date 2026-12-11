@@ -20,7 +20,7 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     List<Article> findTop10ByOrderByHotScoreDesc();
 
     // 只查这 4 个字段，不查 content
-    @Query("SELECT new io.github.thelemacode.springbootlearning.day2.dto.ArticleListDTO(a.id, a.title, a.likes, a.views) " +
+    @Query("SELECT new io.github.thelemacode.springbootlearning.dto.ArticleListDTO(a.id, a.title, a.likes, a.views) " +
             "FROM Article a")
     Page<ArticleListDTO> findAllList(Pageable pageable);
 }

@@ -10,7 +10,7 @@ if hasattr(sys.stdout, "reconfigure"):
 # 你要发的内容在这里改
 # GET POST PUT PATCH DELETE
 METHOD = "GET"
-URL    = "http://127.0.0.1:8080/api/articles/9"
+URL    = "http://127.0.0.1:8080/api/articles/rankings/top10"
 BODY   = None
 
 # 1. 构造请求

@@ -4,6 +4,8 @@ import io.github.thelemacode.springbootlearning.Result;
 import io.github.thelemacode.springbootlearning.dto.ArticleCreateRequest;
 import io.github.thelemacode.springbootlearning.model.Article;
 import io.github.thelemacode.springbootlearning.service.ArticleService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -11,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Tag(name = "文章管理", description = "文章的发布、查询、点赞与热榜")
 @RestController
 @RequestMapping("/api/articles")
 @RequiredArgsConstructor
@@ -20,6 +23,7 @@ public class ArticleController {
 
     // 返回值必须统一！直接返回实体，会导致返回的数据格式混乱！！
 
+    @Operation(summary = "发布文章", description = "核心数据，通过 Kafka 异步落库")
     @PostMapping
     public Result<Article> createArticle(@Valid @RequestBody ArticleCreateRequest request) throws Exception {
         // 把 request 传给 Service
